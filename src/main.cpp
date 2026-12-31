@@ -62,7 +62,7 @@ int main() {
   // Left information card
   DrawRectangleRounded({26,(float)sh-205,310,174},.08f,8,{9,16,30,222}); DrawRectangle(26,sh-205,2,174,{81,191,255,255});
   if(selected>=0) { const auto& p=planets[selected]; DrawText(p.name,46,sh-182,24,RAYWHITE); DrawText(p.type,47,sh-150,10,{107,174,220,255}); DrawText(p.fact,47,sh-119,12,{180,196,217,255}); DrawText(TextFormat("ORBIT   %.1f AU",p.orbit/10),47,sh-88,10,{127,150,180,255}); DrawText(TextFormat("VELOCITY   %.2f x",speed),47,sh-69,10,{127,150,180,255}); }
-  DrawRectangleRounded({sw-296,sh-205,270,174},.08f,8,{9,16,30,222}); DrawText("FLIGHT CONTROLS",sw-276,sh-182,10,{110,144,184,255});
+  DrawRectangleRounded({(float)sw-296,(float)sh-205,270,174},.08f,8,{9,16,30,222}); DrawText("FLIGHT CONTROLS",sw-276,sh-182,10,{110,144,184,255});
   DrawText("SCROLL   zoom in / out",sw-276,sh-157,11,{177,195,219,255}); DrawText("DRAG      orbit camera",sw-276,sh-136,11,{177,195,219,255}); DrawText("TAB        next planet",sw-276,sh-115,11,{177,195,219,255}); DrawText("SPACE    pause   ·   1 2 3 speed",sw-276,sh-94,10,{177,195,219,255});
   DrawText(TextFormat("%s  ·  ORBITS %s  ·  LABELS %s",paused?"PAUSED":"LIVE",orbits?"ON":"OFF",labels?"ON":"OFF"),sw-276,sh-67,9,{91,137,173,255});
   if(labels) { DrawText("O  orbits     L  labels     T  trails",sw/2-110,sh-27,10,{94,120,152,255}); }
