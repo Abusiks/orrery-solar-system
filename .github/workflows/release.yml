@@ -31,7 +31,13 @@ jobs:
         if: runner.os != 'Windows'
         run: |
           mkdir -p package
-          cp build/orrery package/
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            cp -R build/ORRERY.app package/
+            cp -R assets package/ORRERY.app/Contents/MacOS/
+          else
+            cp build/orrery package/
+            cp -R assets package/
+          fi
           cp README.md LICENSE package/
           tar -czf ${{ matrix.artifact }}.tar.gz -C package .
       - name: Package (Windows)
@@ -40,6 +46,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force package | Out-Null
           Copy-Item build/Release/orrery.exe package/
+          Copy-Item assets package/assets -Recurse
           Copy-Item README.md,LICENSE package/
           Compress-Archive -Path package/* -DestinationPath ${{ matrix.artifact }}.zip
       - uses: actions/upload-artifact@v4

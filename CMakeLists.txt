@@ -9,7 +9,19 @@ FetchContent_Declare(raylib URL https://github.com/raysan5/raylib/archive/refs/t
 FetchContent_MakeAvailable(raylib)
 add_executable(orrery src/main.cpp)
 target_link_libraries(orrery PRIVATE raylib)
+file(COPY ${CMAKE_SOURCE_DIR}/assets DESTINATION ${CMAKE_BINARY_DIR})
 if(APPLE)
+  set_target_properties(orrery PROPERTIES
+    MACOSX_BUNDLE TRUE
+    OUTPUT_NAME "ORRERY"
+    MACOSX_BUNDLE_GUI_IDENTIFIER "org.abusiks.orrery"
+    MACOSX_BUNDLE_BUNDLE_NAME "ORRERY"
+  )
   target_link_libraries(orrery PRIVATE "-framework IOKit" "-framework Cocoa" "-framework OpenGL")
+  add_custom_command(TARGET orrery POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+      ${CMAKE_SOURCE_DIR}/assets "$<TARGET_BUNDLE_DIR:orrery>/Contents/MacOS/assets"
+    COMMENT "Bundling ORRERY planet models and textures"
+  )
 endif()
-install(TARGETS orrery RUNTIME DESTINATION .)
+install(TARGETS orrery BUNDLE DESTINATION . RUNTIME DESTINATION .)
